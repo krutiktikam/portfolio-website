@@ -20,7 +20,7 @@ export const SportsAnalyserDiagram = () => (
 
     <g>
       <rect x="235" y="110" width="22" height="42" stroke="#f2f2f2" strokeWidth="1.5" rx="1" fill="rgba(255,255,255,0.08)" />
-      <text x="235" y="105" fill="#f2f2f2" fontSize="8" fontFamily="var(--font-mono)">P2 [94%]</text>
+      <text x="235" y="105" fill="#f2f2f2" fontSize="8" fontFamily="var(--font-mono)">P2</text>
       <path d="M265 95 Q 250 100 246 131" stroke="rgba(255,255,255,0.4)" strokeWidth="1" strokeDasharray="2 2" />
     </g>
 
@@ -29,77 +29,93 @@ export const SportsAnalyserDiagram = () => (
     <circle cx="195" cy="155" r="8" stroke="rgba(255,255,255,0.6)" strokeWidth="1" strokeDasharray="2 2" />
     <text x="180" y="175" fill="#9a9a9f" fontSize="8" fontFamily="var(--font-mono)">BALL_TRACK</text>
 
-    {/* Homography transform vector indicators */}
+    {/* Labels */}
     <line x1="300" y1="40" x2="380" y2="40" stroke="rgba(255,255,255,0.3)" strokeWidth="1" />
-    <text x="20" y="32" fill="#9a9a9f" fontSize="9" fontFamily="var(--font-mono)">YOLOv8 + BYTETRACK // 2D HOMOGRAPHY</text>
-    <text x="315" y="240" fill="#9a9a9f" fontSize="9" fontFamily="var(--font-mono)">84.4% mAP@50</text>
+    <text x="20" y="32" fill="#9a9a9f" fontSize="9" fontFamily="var(--font-mono)">YOLOv8 + MOBILENETV3 RE-ID // 2D HOMOGRAPHY</text>
+    <text x="290" y="240" fill="#9a9a9f" fontSize="9" fontFamily="var(--font-mono)">84.4% mAP@50 (VAL)</text>
   </svg>
 );
 
 export const OmniMathDiagram = () => (
-  <svg viewBox="0 0 420 260" fill="none" xmlns="http://www.w3.org/2000/svg" className="project-diagram-svg" aria-label="OmniMath-Local RAG & SymPy Verification Architecture">
+  <svg viewBox="0 0 420 260" fill="none" xmlns="http://www.w3.org/2000/svg" className="project-diagram-svg" aria-label="OmniMath-Local Two-Route Architecture Diagram">
     <rect width="420" height="260" rx="6" fill="#111113" stroke="rgba(255,255,255,0.12)" />
 
-    {/* Block 1: ChromaDB */}
-    <rect x="25" y="90" width="95" height="80" rx="3" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.25)" strokeWidth="1" />
-    <text x="72" y="125" fill="#f2f2f2" fontSize="10" fontFamily="var(--font-mono)" fontWeight="600" textAnchor="middle">ChromaDB</text>
-    <text x="72" y="142" fill="#9a9a9f" fontSize="8" fontFamily="var(--font-mono)" textAnchor="middle">12,393 chunks</text>
+    <text x="20" y="30" fill="#9a9a9f" fontSize="9" fontFamily="var(--font-mono)">POST /inference/reason // TWO SEPARATE ROUTES</text>
 
-    {/* Arrow 1 */}
-    <line x1="120" y1="130" x2="160" y2="130" stroke="rgba(255,255,255,0.4)" strokeWidth="1.2" strokeDasharray="3 2" />
-    <polygon points="160,130 154,127 154,133" fill="rgba(255,255,255,0.6)" />
+    {/* Route 1: Math (No LLM) */}
+    <text x="24" y="64" fill="#9a9a9f" fontSize="8" fontFamily="var(--font-mono)">MATH ROUTE (llm_used: false)</text>
 
-    {/* Block 2: DeepSeek R1 via Ollama */}
-    <rect x="160" y="80" width="105" height="100" rx="3" fill="rgba(255,255,255,0.05)" stroke="#f2f2f2" strokeWidth="1.5" />
-    <text x="212" y="115" fill="#f2f2f2" fontSize="10" fontFamily="var(--font-mono)" fontWeight="700" textAnchor="middle">DeepSeek-R1</text>
-    <text x="212" y="132" fill="#9a9a9f" fontSize="8" fontFamily="var(--font-mono)" textAnchor="middle">1.5B via Ollama</text>
-    <text x="212" y="152" fill="#9a9a9f" fontSize="8" fontFamily="var(--font-mono)" textAnchor="middle">~1.8 GB GPU VRAM</text>
+    <rect x="24" y="74" width="110" height="50" rx="3" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.28)" strokeWidth="1" />
+    <text x="79" y="96" fill="#f2f2f2" fontSize="9" fontFamily="var(--font-mono)" fontWeight="600" textAnchor="middle">math_input</text>
+    <text x="79" y="110" fill="#9a9a9f" fontSize="7.5" fontFamily="var(--font-mono)" textAnchor="middle">Whitelist Guard</text>
 
-    {/* Arrow 2 */}
-    <line x1="265" y1="130" x2="305" y2="130" stroke="rgba(255,255,255,0.4)" strokeWidth="1.2" strokeDasharray="3 2" />
-    <polygon points="305,130 299,127 299,133" fill="rgba(255,255,255,0.6)" />
+    <line x1="134" y1="99" x2="176" y2="99" stroke="rgba(255,255,255,0.4)" strokeWidth="1.2" strokeDasharray="3 2" />
+    <polygon points="176,99 170,96 170,102" fill="rgba(255,255,255,0.6)" />
 
-    {/* Block 3: SymPy AST Truth Layer */}
-    <rect x="305" y="90" width="90" height="80" rx="3" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.25)" strokeWidth="1" />
-    <text x="350" y="125" fill="#f2f2f2" fontSize="10" fontFamily="var(--font-mono)" fontWeight="600" textAnchor="middle">SymPy / AST</text>
-    <text x="350" y="142" fill="#9a9a9f" fontSize="8" fontFamily="var(--font-mono)" textAnchor="middle">Truth Verification</text>
+    <rect x="176" y="74" width="218" height="50" rx="3" fill="rgba(255,255,255,0.05)" stroke="#f2f2f2" strokeWidth="1.2" />
+    <text x="285" y="96" fill="#f2f2f2" fontSize="9.5" fontFamily="var(--font-mono)" fontWeight="700" textAnchor="middle">SymPy Solver</text>
+    <text x="285" y="110" fill="#9a9a9f" fontSize="7.5" fontFamily="var(--font-mono)" textAnchor="middle">Derivatives &amp; 1-Var Polynomials</text>
 
-    {/* Top and Bottom Meta */}
-    <text x="20" y="32" fill="#9a9a9f" fontSize="9" fontFamily="var(--font-mono)">MATHEMATICAL RAG // DETERMINISTIC VERIFIER</text>
-    <text x="20" y="240" fill="#9a9a9f" fontSize="9" fontFamily="var(--font-mono)">LATENCY: 2.06 s AVG // HARDWARE: 4 GB RTX 3050</text>
+    {/* Divider */}
+    <line x1="24" y1="142" x2="394" y2="142" stroke="rgba(255,255,255,0.12)" strokeDasharray="2 4" />
+
+    {/* Route 2: Code */}
+    <text x="24" y="164" fill="#9a9a9f" fontSize="8" fontFamily="var(--font-mono)">CODE ROUTE (RAG + CHECKS)</text>
+
+    <rect x="24" y="174" width="100" height="50" rx="3" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.28)" strokeWidth="1" />
+    <text x="74" y="196" fill="#f2f2f2" fontSize="9" fontFamily="var(--font-mono)" fontWeight="600" textAnchor="middle">ChromaDB</text>
+    <text x="74" y="210" fill="#9a9a9f" fontSize="7.5" fontFamily="var(--font-mono)" textAnchor="middle">MiniLM Retrieval</text>
+
+    <line x1="124" y1="199" x2="152" y2="199" stroke="rgba(255,255,255,0.4)" strokeWidth="1.2" strokeDasharray="3 2" />
+    <polygon points="152,199 146,196 146,202" fill="rgba(255,255,255,0.6)" />
+
+    <rect x="152" y="174" width="110" height="50" rx="3" fill="rgba(255,255,255,0.05)" stroke="#f2f2f2" strokeWidth="1.2" />
+    <text x="207" y="196" fill="#f2f2f2" fontSize="9" fontFamily="var(--font-mono)" fontWeight="700" textAnchor="middle">DeepSeek-R1</text>
+    <text x="207" y="210" fill="#9a9a9f" fontSize="7.5" fontFamily="var(--font-mono)" textAnchor="middle">1.5B via Ollama</text>
+
+    <line x1="262" y1="199" x2="290" y2="199" stroke="rgba(255,255,255,0.4)" strokeWidth="1.2" strokeDasharray="3 2" />
+    <polygon points="290,199 284,196 284,202" fill="rgba(255,255,255,0.6)" />
+
+    <rect x="290" y="174" width="104" height="50" rx="3" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.28)" strokeWidth="1" />
+    <text x="342" y="196" fill="#f2f2f2" fontSize="8.5" fontFamily="var(--font-mono)" fontWeight="600" textAnchor="middle">AST / Ruff</text>
+    <text x="342" y="210" fill="#9a9a9f" fontSize="7.5" fontFamily="var(--font-mono)" textAnchor="middle">+ Tree-Sitter JS</text>
+
+    <text x="24" y="246" fill="#9a9a9f" fontSize="8" fontFamily="var(--font-mono)">NO ACCURACY OR LATENCY BENCHMARKS PUBLISHED YET</text>
   </svg>
 );
 
 export const AuraHudDiagram = () => (
-  <svg viewBox="0 0 420 260" fill="none" xmlns="http://www.w3.org/2000/svg" className="project-diagram-svg" aria-label="AURA HUD Architecture Diagram">
+  <svg viewBox="0 0 420 260" fill="none" xmlns="http://www.w3.org/2000/svg" className="project-diagram-svg" aria-label="AURA HUD Loopback Architecture Diagram">
     <rect width="420" height="260" rx="6" fill="#111113" stroke="rgba(255,255,255,0.12)" />
 
     {/* Left Outer Box: Rust Tauri Shell */}
-    <rect x="30" y="75" width="150" height="110" rx="4" fill="rgba(255,255,255,0.03)" stroke="#f2f2f2" strokeWidth="1.5" />
-    <text x="105" y="105" fill="#f2f2f2" fontSize="11" fontFamily="var(--font-mono)" fontWeight="700" textAnchor="middle">Rust / Tauri Shell</text>
-    <text x="105" y="125" fill="#9a9a9f" fontSize="9" fontFamily="var(--font-mono)" textAnchor="middle">6.5 MB Idle RAM</text>
-    <text x="105" y="145" fill="#9a9a9f" fontSize="8" fontFamily="var(--font-mono)" textAnchor="middle">(Main Process Only)</text>
-    <rect x="50" y="155" width="110" height="18" rx="2" fill="rgba(255,255,255,0.06)" />
-    <text x="105" y="167" fill="#f2f2f2" fontSize="8" fontFamily="var(--font-mono)" textAnchor="middle">Global Shortcut HUD</text>
+    <rect x="26" y="70" width="150" height="120" rx="4" fill="rgba(255,255,255,0.03)" stroke="#f2f2f2" strokeWidth="1.5" />
+    <text x="101" y="98" fill="#f2f2f2" fontSize="10.5" fontFamily="var(--font-mono)" fontWeight="700" textAnchor="middle">Tauri v2 (Rust)</text>
+    <text x="101" y="116" fill="#9a9a9f" fontSize="8" fontFamily="var(--font-mono)" textAnchor="middle">Ctrl+Shift+A &amp; Tray</text>
+    <text x="101" y="131" fill="#9a9a9f" fontSize="8" fontFamily="var(--font-mono)" textAnchor="middle">Supervisor + Job Object</text>
+    <rect x="44" y="148" width="114" height="26" rx="2" fill="rgba(255,255,255,0.06)" />
+    <text x="101" y="164" fill="#f2f2f2" fontSize="8" fontFamily="var(--font-mono)" textAnchor="middle">React Dynamic Island</text>
 
     {/* Communication Link */}
-    <line x1="180" y1="130" x2="240" y2="130" stroke="rgba(255,255,255,0.5)" strokeWidth="1.5" strokeDasharray="3 3" />
-    <text x="210" y="122" fill="#9a9a9f" fontSize="8" fontFamily="var(--font-mono)" textAnchor="middle">IPC / HTTP</text>
+    <line x1="176" y1="130" x2="244" y2="130" stroke="rgba(255,255,255,0.5)" strokeWidth="1.5" strokeDasharray="3 3" />
+    <text x="210" y="116" fill="#9a9a9f" fontSize="7.5" fontFamily="var(--font-mono)" textAnchor="middle">127.0.0.1</text>
+    <text x="210" y="126" fill="#9a9a9f" fontSize="7" fontFamily="var(--font-mono)" textAnchor="middle">Bearer Token</text>
 
     {/* Right Outer Box: Sidecar & Inference */}
-    <rect x="240" y="65" width="150" height="130" rx="4" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.25)" strokeWidth="1" />
-    <text x="315" y="95" fill="#f2f2f2" fontSize="11" fontFamily="var(--font-mono)" fontWeight="600" textAnchor="middle">FastAPI Sidecar</text>
+    <rect x="244" y="60" width="150" height="140" rx="4" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.25)" strokeWidth="1" />
+    <text x="319" y="84" fill="#f2f2f2" fontSize="10.5" fontFamily="var(--font-mono)" fontWeight="600" textAnchor="middle">FastAPI Sidecar</text>
     
-    <rect x="255" y="110" width="120" height="32" rx="2" fill="rgba(255,255,255,0.06)" />
-    <text x="315" y="125" fill="#f2f2f2" fontSize="8" fontFamily="var(--font-mono)" textAnchor="middle">INT8 Faster-Whisper</text>
-    <text x="315" y="136" fill="#9a9a9f" fontSize="7" fontFamily="var(--font-mono)" textAnchor="middle">Voice Ingestion</text>
+    <rect x="259" y="96" width="120" height="26" rx="2" fill="rgba(255,255,255,0.06)" />
+    <text x="319" y="112" fill="#f2f2f2" fontSize="8" fontFamily="var(--font-mono)" textAnchor="middle">Ollama (llama3.2:1b)</text>
 
-    <rect x="255" y="150" width="120" height="32" rx="2" fill="rgba(255,255,255,0.06)" />
-    <text x="315" y="165" fill="#f2f2f2" fontSize="8" fontFamily="var(--font-mono)" textAnchor="middle">Local SLM (Ollama)</text>
-    <text x="315" y="176" fill="#9a9a9f" fontSize="7" fontFamily="var(--font-mono)" textAnchor="middle">Offline Tool Calling</text>
+    <rect x="259" y="129" width="120" height="26" rx="2" fill="rgba(255,255,255,0.06)" />
+    <text x="319" y="145" fill="#f2f2f2" fontSize="8" fontFamily="var(--font-mono)" textAnchor="middle">SQLite WAL Clipboard</text>
+
+    <rect x="259" y="162" width="120" height="26" rx="2" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.16)" strokeDasharray="2 2" />
+    <text x="319" y="178" fill="#9a9a9f" fontSize="7.5" fontFamily="var(--font-mono)" textAnchor="middle">psutil Stats / STT Backend</text>
 
     {/* Meta Text */}
-    <text x="20" y="32" fill="#9a9a9f" fontSize="9" fontFamily="var(--font-mono)">OFFLINE ARCHITECTURE // ZERO CLOUD DEPENDENCY</text>
-    <text x="20" y="240" fill="#9a9a9f" fontSize="9" fontFamily="var(--font-mono)">NATIVE OS ANCHOR // SUB-SECOND SPEECH-TO-TEXT</text>
+    <text x="20" y="32" fill="#9a9a9f" fontSize="9" fontFamily="var(--font-mono)">LOOPBACK ARCHITECTURE // WINDOWS DESKTOP HUD</text>
+    <text x="20" y="240" fill="#9a9a9f" fontSize="8.5" fontFamily="var(--font-mono)">CI CONFIGURED // NO INSTALLER OR BENCHMARKS YET</text>
   </svg>
 );

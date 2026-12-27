@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
 import './App.css';
 import { featuredProjects, moreProjects } from './data/allProjects.js';
 import { viewsData, howIWorkSteps, contactInfo } from './data/viewsData.js';
@@ -8,6 +8,8 @@ import ResumeViewerModal from './components/ResumeViewerModal.jsx';
 import ProjectDetailModal from './components/ProjectDetailModal.jsx';
 import HeroWireframe from './components/HeroWireframe.jsx';
 import { SportsAnalyserDiagram, OmniMathDiagram, AuraHudDiagram } from './components/ProjectDiagrams.jsx';
+
+const RESUME_VERSION = "20261026";
 
 function App() {
   // Dual-view routing ('ai' | 'data') based on URL hash
@@ -24,9 +26,12 @@ function App() {
   // Modals state & trigger refs for accessible focus restoration
   const [showResumeModal, setShowResumeModal] = useState(false);
   const [activeProjectDetail, setActiveProjectDetail] = useState(null);
-  
+
   const resumeTriggerRef = useRef(null);
   const projectDetailTriggerRef = useRef(null);
+
+  const handleCloseResume = useCallback(() => setShowResumeModal(false), []);
+  const handleCloseProjectDetail = useCallback(() => setActiveProjectDetail(null), []);
 
   // Sync with window.location.hash on load and change
   useEffect(() => {
@@ -37,13 +42,12 @@ function App() {
       } else if (hash === '#ai') {
         setCurrentView('ai');
       } else if (hash) {
-        // If hash matches a section anchor (#projects, #skills, #experience, #contact)
         const targetId = hash.replace('#', '');
         const targetEl = document.getElementById(targetId);
         if (targetEl) {
-          targetEl.scrollIntoView({ behavior: 'smooth' });
+          const prefersReduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+          targetEl.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth' });
         } else {
-          // Unknown hash falls back to AI view without error
           setCurrentView('ai');
         }
       } else {
@@ -96,6 +100,7 @@ function App() {
   }, [mobileMenuOpen]);
 
   const view = viewsData[currentView];
+  const resumeHref = `${view.resumeFile}?v=${RESUME_VERSION}`;
 
   const handleOpenResume = (e) => {
     resumeTriggerRef.current = e.currentTarget;
@@ -123,13 +128,17 @@ function App() {
 
   return (
     <div className="portfolio-app">
+      <a href="#main-content" className="skip-link">
+        Skip to main content
+      </a>
+
       {/* 1. Header Navigation */}
       <header className="site-header">
         <div className="header-container">
           {/* Monogram mark */}
-          <a 
-            href="#ai" 
-            className="header-monogram" 
+          <a
+            href="#ai"
+            className="header-monogram"
             onClick={() => { setCurrentView('ai'); window.location.hash = '#ai'; }}
             aria-label="Krutik Tikam home"
           >
@@ -171,7 +180,7 @@ function App() {
 
             {/* Direct Resume Download */}
             <a
-              href={view.resumeFile}
+              href={resumeHref}
               download={view.resumeDownloadName}
               className="btn-header-resume"
               title={`Download ${view.resumeLabel}`}
@@ -199,9 +208,9 @@ function App() {
             <a href="#skills" onClick={() => setMobileMenuOpen(false)}>Skills</a>
             <a href="#experience" onClick={() => setMobileMenuOpen(false)}>Experience</a>
             <a href="#contact" onClick={() => setMobileMenuOpen(false)}>Contact</a>
-            <a 
-              href={view.resumeFile} 
-              download={view.resumeDownloadName} 
+            <a
+              href={resumeHref}
+              download={view.resumeDownloadName}
               className="mobile-resume-download"
               onClick={() => setMobileMenuOpen(false)}
             >
@@ -211,7 +220,7 @@ function App() {
         )}
       </header>
 
-      <main>
+      <main id="main-content" tabIndex={-1}>
         {/* 2. Hero Section */}
         <section className="hero-section" id="hero">
           <div className="hero-grid">
@@ -233,8 +242,8 @@ function App() {
                 <a href="#projects" className="btn-hero-primary">
                   View projects
                 </a>
-                <button 
-                  type="button" 
+                <button
+                  type="button"
                   className="btn-hero-secondary"
                   onClick={handleOpenResume}
                   ref={resumeTriggerRef}
@@ -255,7 +264,7 @@ function App() {
         <hr className="dotted-divider" />
 
         {/* 3. Stats Band */}
-        <section className="stats-band-section" aria-label="Key Performance Indicators">
+        <section className="stats-band-section" aria-label="Key Metrics">
           <div className="stats-band-grid">
             {view.stats.map((stat, idx) => (
               <div key={idx} className="stat-card">
@@ -342,16 +351,20 @@ function App() {
                     </div>
                   </div>
 
-                  {/* Actions: View repo & Details modal */}
+                  {/* Actions: View repo (if public) & Details modal */}
                   <div className="featured-actions-row">
-                    <a
-                      href={project.gitUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="btn-view-repo"
-                    >
-                      View repo
-                    </a>
+                    {project.gitUrl ? (
+                      <a
+                        href={project.gitUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="btn-view-repo"
+                      >
+                        View repo
+                      </a>
+                    ) : project.gitUnavailableNote ? (
+                      <span className="repo-unavailable-label">{project.gitUnavailableNote}</span>
+                    ) : null}
                     <button
                       type="button"
                       className="btn-details-link"
@@ -392,8 +405,8 @@ function App() {
               I build AI systems that run on modest hardware, and I measure what I build.
             </p>
 
-            <button 
-              type="button" 
+            <button
+              type="button"
               className="about-resume-link"
               onClick={handleOpenResume}
             >
@@ -473,7 +486,7 @@ function App() {
         {/* 8. Skills Section */}
         <section className="skills-section" id="skills">
           <SectionLabel label="TECHNICAL COMPETENCIES" />
-          <h2 className="pixel-section-title">SKILLS & CERTIFICATIONS</h2>
+          <h2 className="pixel-section-title">SKILLS &amp; CERTIFICATIONS</h2>
 
           {/* Three Icon Cards with Rounded Square Icons */}
           <div className="skills-cards-grid">
@@ -530,7 +543,7 @@ function App() {
         {/* 9. Experience and Education as a Timeline */}
         <section className="timeline-section" id="experience">
           <SectionLabel label="CAREER & EDUCATION" />
-          <h2 className="pixel-section-title">EXPERIENCE & EDUCATION</h2>
+          <h2 className="pixel-section-title">EXPERIENCE &amp; EDUCATION</h2>
 
           <div className="timeline-table">
             {/* Industry Experience Entries */}
@@ -579,7 +592,7 @@ function App() {
 
           <div className="contact-box glow-card">
             <p className="contact-subline">
-              Open to junior AI/backend and data analyst roles, remote or Mumbai. Feel free to reach out directly:
+              Available full-time from January 2027, Mumbai or remote in India. Feel free to reach out directly:
             </p>
 
             <div className="contact-pills-row">
@@ -615,8 +628,8 @@ function App() {
               </a>
 
               {/* Resume download */}
-              <a 
-                href={view.resumeFile} 
+              <a
+                href={resumeHref}
                 download={view.resumeDownloadName}
                 className="contact-pill-link resume-pill"
               >
@@ -657,16 +670,16 @@ function App() {
       </footer>
 
       {/* Modals */}
-      <ResumeViewerModal 
+      <ResumeViewerModal
         isOpen={showResumeModal}
-        onClose={() => setShowResumeModal(false)}
+        onClose={handleCloseResume}
         initialView={currentView}
         triggerRef={resumeTriggerRef}
       />
 
       <ProjectDetailModal
         project={activeProjectDetail}
-        onClose={() => setActiveProjectDetail(null)}
+        onClose={handleCloseProjectDetail}
         triggerRef={projectDetailTriggerRef}
       />
     </div>
