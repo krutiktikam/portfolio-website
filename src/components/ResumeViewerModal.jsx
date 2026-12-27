@@ -1,10 +1,13 @@
 import React, { useState, useEffect, useRef } from 'react';
 
 const RESUME_VERSION = "20261026";
+const FOCUSABLE_SELECTOR =
+  'a[href], button:not([disabled]), iframe, textarea:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
 export const ResumeViewerModal = ({ isOpen, onClose, initialView = "ai", triggerRef = null }) => {
   const [activeTab, setActiveTab] = useState(initialView);
   const modalRef = useRef(null);
+  const wasOpenRef = useRef(false);
 
   // Screen width detection via matchMedia (<= 767px vs >= 768px)
   const [isMobile, setIsMobile] = useState(() => {
@@ -17,7 +20,7 @@ export const ResumeViewerModal = ({ isOpen, onClose, initialView = "ai", trigger
   useEffect(() => {
     if (typeof window === 'undefined' || !window.matchMedia) return;
     const mql = window.matchMedia("(max-width: 767px)");
-    
+
     const handleMediaChange = (e) => {
       setIsMobile(e.matches);
     };
@@ -38,43 +41,71 @@ export const ResumeViewerModal = ({ isOpen, onClose, initialView = "ai", trigger
     };
   }, []);
 
-  // Background scroll lock
+  // Background scroll lock while open
   useEffect(() => {
-    if (isOpen) {
-      const originalOverflow = document.body.style.overflow;
-      document.body.style.overflow = 'hidden';
-      return () => {
-        document.body.style.overflow = originalOverflow;
-      };
-    }
+    if (!isOpen) return;
+    const originalOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = originalOverflow;
+    };
   }, [isOpen]);
 
-  // Sync active tab on open and focus modal
+  // Sync tab + focus modal on open; restore trigger focus ONLY on open -> closed transition
   useEffect(() => {
-    if (isOpen) {
+    if (isOpen && !wasOpenRef.current) {
+      wasOpenRef.current = true;
       setActiveTab(initialView);
-      if (modalRef.current) {
-        modalRef.current.focus();
-      }
+      modalRef.current?.focus();
+    } else if (!isOpen && wasOpenRef.current) {
+      wasOpenRef.current = false;
+      triggerRef?.current?.focus();
     }
-  }, [isOpen, initialView]);
+  }, [isOpen, initialView, triggerRef]);
 
-  // Escape key handler & focus restoration
+  // Escape key & focus trap while open
   useEffect(() => {
-    const triggerEl = triggerRef?.current;
+    if (!isOpen) return;
+
     const handleKeyDown = (e) => {
-      if (e.key === 'Escape') onClose();
-    };
-    if (isOpen) {
-      window.addEventListener('keydown', handleKeyDown);
-    }
-    return () => {
-      window.removeEventListener('keydown', handleKeyDown);
-      if (triggerEl) {
-        triggerEl.focus();
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        onClose();
+        return;
+      }
+
+      if (e.key === 'Tab' && modalRef.current) {
+        const focusables = Array.from(
+          modalRef.current.querySelectorAll(FOCUSABLE_SELECTOR)
+        ).filter((el) => el.offsetParent !== null);
+
+        if (focusables.length === 0) {
+          e.preventDefault();
+          modalRef.current.focus();
+          return;
+        }
+
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        const active = document.activeElement;
+
+        if (e.shiftKey) {
+          if (active === first || active === modalRef.current || !modalRef.current.contains(active)) {
+            e.preventDefault();
+            last.focus();
+          }
+        } else {
+          if (active === last || !modalRef.current.contains(active)) {
+            e.preventDefault();
+            first.focus();
+          }
+        }
       }
     };
-  }, [isOpen, onClose, triggerRef]);
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isOpen, onClose]);
 
   if (!isOpen) return null;
 
@@ -102,8 +133,8 @@ export const ResumeViewerModal = ({ isOpen, onClose, initialView = "ai", trigger
 
   return (
     <div className="modal-backdrop resume-modal-backdrop" onClick={onClose} role="presentation">
-      <div 
-        className="resume-modal-container" 
+      <div
+        className="resume-modal-container"
         onClick={(e) => e.stopPropagation()}
         role="dialog"
         aria-modal="true"
@@ -111,19 +142,22 @@ export const ResumeViewerModal = ({ isOpen, onClose, initialView = "ai", trigger
         tabIndex={-1}
         ref={modalRef}
       >
+        <h2 id="resume-dialog-title" className="sr-only">Resume viewer</h2>
+
         {/* Header Bar with Segmented Control Tabs */}
         <div className="resume-modal-header">
-          <div className="resume-segmented-tabs" role="group" id="resume-dialog-title" aria-label="Resume variant selector">
+          <div className="resume-segmented-tabs" role="tablist" aria-label="Resume variant selector">
             {Object.entries(resumeConfigs).map(([key, config]) => {
               const isSelected = activeTab === key;
               return (
                 <button
                   key={key}
                   type="button"
+                  role="tab"
                   className={`resume-segmented-btn ${isSelected ? 'is-active' : ''}`}
                   onClick={() => setActiveTab(key)}
-                  aria-pressed={isSelected}
-                  aria-label={config.label}
+                  aria-selected={isSelected}
+                  aria-controls="resume-tabpanel"
                 >
                   <span className="tab-label-text">{config.shortLabel}</span>
                 </button>
@@ -134,8 +168,8 @@ export const ResumeViewerModal = ({ isOpen, onClose, initialView = "ai", trigger
           <div className="resume-modal-actions">
             {!isMobile && (
               <>
-                <a 
-                  href={currentConfig.path} 
+                <a
+                  href={viewUrl}
                   download={currentConfig.fileName}
                   className="btn-download-resume"
                   title={`Download ${currentConfig.fileName}`}
@@ -153,9 +187,9 @@ export const ResumeViewerModal = ({ isOpen, onClose, initialView = "ai", trigger
                 </a>
               </>
             )}
-            <button 
-              type="button" 
-              className="modal-close-btn" 
+            <button
+              type="button"
+              className="modal-close-btn"
               onClick={onClose}
               aria-label="Close resume viewer"
             >
@@ -166,7 +200,7 @@ export const ResumeViewerModal = ({ isOpen, onClose, initialView = "ai", trigger
 
         {/* Small Screen Layout: Clean Card (No embedded iframe) */}
         {isMobile ? (
-          <div className="resume-mobile-card">
+          <div className="resume-mobile-card" id="resume-tabpanel" role="tabpanel" aria-label={currentConfig.label}>
             <div className="resume-mobile-info">
               <span className="resume-mobile-badge">{currentConfig.code}</span>
               <h3 className="resume-mobile-title">{currentConfig.label}</h3>
@@ -184,7 +218,7 @@ export const ResumeViewerModal = ({ isOpen, onClose, initialView = "ai", trigger
                 Open resume ↗
               </a>
               <a
-                href={currentConfig.path}
+                href={viewUrl}
                 download={currentConfig.fileName}
                 className="resume-mobile-btn-secondary"
               >
@@ -194,7 +228,7 @@ export const ResumeViewerModal = ({ isOpen, onClose, initialView = "ai", trigger
           </div>
         ) : (
           /* Desktop Screen Layout: In-page PDF Viewer with 70vh height */
-          <>
+          <div id="resume-tabpanel" role="tabpanel" aria-label={currentConfig.label}>
             <div className="resume-modal-subbar">
               <span className="active-badge">{currentConfig.code}</span>
               <span className="active-desc">{currentConfig.description}</span>
@@ -211,15 +245,15 @@ export const ResumeViewerModal = ({ isOpen, onClose, initialView = "ai", trigger
 
             <div className="resume-modal-footer">
               <span>Need a direct copy?</span>
-              <a 
-                href={currentConfig.path} 
+              <a
+                href={viewUrl}
                 download={currentConfig.fileName}
                 className="mobile-download-link"
               >
                 Download {currentConfig.label} (PDF)
               </a>
             </div>
-          </>
+          </div>
         )}
       </div>
     </div>
