@@ -1697,3 +1697,628 @@ main {
     gap: 16px;
   }
 }
+
+/* ==========================================================================
+   Phase 2: Interactive Playground, Project Pages & Mascot "Bit"
+   ========================================================================== */
+.project-title-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.project-title-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.featured-actions-row {
+  flex-wrap: wrap;
+}
+
+.compact-links {
+  flex-wrap: wrap;
+}
+
+/* Playground Section */
+.playground-section {
+  padding: 84px 0;
+}
+
+.playground-note {
+  font-size: 14px;
+  color: var(--text-muted);
+  max-width: 680px;
+  margin-top: -16px;
+  margin-bottom: 28px;
+}
+
+.playground-note strong {
+  color: var(--text-primary);
+}
+
+.playground-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.playground-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.playground-card .compact-desc {
+  margin-bottom: 8px;
+}
+
+.playground-stage {
+  margin-top: 24px;
+}
+
+.game-loading {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 32px;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.game-panel {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.game-panel-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.game-illustration-badge {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--accent);
+  background: rgba(0, 245, 160, 0.1);
+  border: 1px solid rgba(0, 245, 160, 0.45);
+  border-radius: var(--radius-pill);
+  padding: 2px 10px;
+  margin-bottom: 8px;
+}
+
+.game-panel-title {
+  font-family: var(--font-sans);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.game-score-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.game-score-pill {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-primary);
+  background: var(--bg-surface-elevated);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-pill);
+  padding: 4px 10px;
+}
+
+.game-close-btn {
+  background: transparent;
+  border: 1px solid var(--border-color);
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 4px 10px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+.game-close-btn:hover {
+  color: var(--text-primary);
+  border-color: var(--border-hover);
+}
+
+.game-prompt {
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.pitch-stage {
+  width: 100%;
+  max-width: 560px;
+}
+
+.pitch-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.game-pick-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  max-width: 560px;
+}
+
+.game-choice-btn {
+  background: var(--bg-surface-elevated);
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 10px 12px;
+  min-height: 44px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: var(--transition-fast);
+}
+
+.game-choice-btn:hover:not(:disabled) {
+  border-color: var(--border-hover);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.deriv-prompt-card {
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: 18px 20px;
+}
+
+.deriv-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.8px;
+  color: var(--text-muted);
+  display: block;
+  margin-bottom: 6px;
+}
+
+.deriv-expr {
+  font-family: var(--font-mono);
+  font-size: clamp(18px, 3vw, 24px);
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 6px;
+}
+
+.deriv-hint {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.deriv-options-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.deriv-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+}
+
+.deriv-key {
+  font-size: 10px;
+  color: var(--text-muted);
+  border: 1px solid var(--border-color);
+  border-radius: 3px;
+  padding: 1px 6px;
+  flex-shrink: 0;
+}
+
+.deriv-option.is-correct {
+  border-color: var(--accent);
+  background: rgba(0, 245, 160, 0.12);
+  color: var(--accent);
+}
+
+.deriv-option.is-wrong {
+  border-color: rgba(255, 255, 255, 0.35);
+  color: var(--text-muted);
+  text-decoration: line-through;
+}
+
+.game-explain-box {
+  background: rgba(255, 255, 255, 0.03);
+  border-left: 2px solid var(--accent);
+  padding: 12px 16px;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+
+.game-explain-title {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 4px;
+}
+
+.game-explain-text {
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--text-primary);
+}
+
+.game-explain-text code {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--accent);
+}
+
+.game-actions-row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* Project Pages (#/projects/<slug>) */
+.project-page-section {
+  padding: 40px 0 64px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+}
+
+.project-back-link {
+  display: inline-flex;
+  align-self: flex-start;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-muted);
+  text-decoration: none;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: 6px 12px;
+  transition: var(--transition-fast);
+}
+
+.project-back-link:hover {
+  color: var(--text-primary);
+  border-color: var(--border-hover);
+}
+
+.project-page-header .hero-subline {
+  margin-bottom: 24px;
+}
+
+.project-page-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.project-status-pill {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-muted);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-pill);
+  padding: 5px 12px;
+}
+
+.project-page-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 16px;
+}
+
+.project-page-section-block .pixel-section-title {
+  margin-bottom: 18px;
+}
+
+.project-block {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.project-block-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.project-block-title {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: var(--text-primary);
+}
+
+.project-block-text {
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--text-muted);
+}
+
+.project-page-diagram-wrap {
+  background: #0d0d0f;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: 12px;
+}
+
+.project-evidence-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.project-evidence-item {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  padding-bottom: 12px;
+  border-bottom: 1px dotted rgba(255, 255, 255, 0.14);
+}
+
+.project-evidence-item:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.project-evidence-text {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text-primary);
+}
+
+.project-limits-card {
+  border-left: 2px solid var(--accent);
+}
+
+.project-plain-list {
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+.project-pager {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 16px;
+  border-top: var(--border-dotted);
+  flex-wrap: wrap;
+}
+
+.project-pager-link {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-primary);
+  text-decoration: none;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: 8px 14px;
+  transition: var(--transition-fast);
+}
+
+.project-pager-link:hover {
+  border-color: var(--border-hover);
+  background: var(--bg-surface);
+}
+
+.project-not-found {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+/* Mascot "Bit" (fixed bottom-right, compact, dismissible) */
+@keyframes bitBlink {
+  0%, 92%, 100% { transform: scaleY(1); }
+  95% { transform: scaleY(0.1); }
+}
+
+@keyframes bitWave {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-10deg); }
+}
+
+.bit-dock {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 900;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  max-width: calc(100vw - 32px);
+  pointer-events: none;
+}
+
+.bit-bubble,
+.bit-controls,
+.bit-restore-btn {
+  pointer-events: auto;
+}
+
+.bit-bubble {
+  background: var(--bg-surface-elevated);
+  border: 1px solid var(--border-hover);
+  border-radius: var(--radius-md);
+  padding: 10px 12px;
+  max-width: 248px;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.75);
+}
+
+.bit-bubble-text {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--text-primary);
+}
+
+.bit-bubble-close {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  font-size: 11px;
+  cursor: pointer;
+  padding: 0 2px;
+  flex-shrink: 0;
+}
+
+.bit-bubble-close:hover {
+  color: var(--text-primary);
+}
+
+.bit-controls {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+}
+
+.bit-dismiss-btn {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  color: var(--text-muted);
+  font-size: 12px;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bit-dismiss-btn:hover {
+  color: var(--text-primary);
+  border-color: var(--border-hover);
+}
+
+.bit-avatar-btn {
+  width: 50px;
+  height: 50px;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.65);
+  transition: var(--transition-fast);
+}
+
+.bit-avatar-btn:hover {
+  border-color: var(--accent);
+}
+
+.bit-eyes {
+  transform-origin: 8px 6px;
+  animation: bitBlink 4.8s infinite;
+}
+
+.bit-arm-wave {
+  transform-origin: 12px 10px;
+  animation: bitWave 0.6s ease-in-out infinite;
+}
+
+.bit-restore-btn {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  color: var(--accent);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-pill);
+  padding: 5px 10px;
+  cursor: pointer;
+}
+
+.bit-restore-btn:hover {
+  border-color: var(--accent);
+}
+
+/* Give page bottom breathing room so Bit never covers footer text */
+.site-footer {
+  padding-bottom: 76px;
+}
+
+@media (max-width: 992px) {
+  .project-page-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .playground-section {
+    padding: 56px 0;
+  }
+
+  .playground-cards-grid,
+  .deriv-options-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .game-pick-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .project-evidence-item {
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .bit-avatar-btn {
+    width: 44px;
+    height: 44px;
+  }
+
+  .bit-svg {
+    width: 34px;
+    height: 34px;
+  }
+}

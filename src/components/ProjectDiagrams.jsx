@@ -119,3 +119,103 @@ export const AuraHudDiagram = () => (
     <text x="20" y="240" fill="#9a9a9f" fontSize="8.5" fontFamily="var(--font-mono)">CI CONFIGURED // NO INSTALLER OR BENCHMARKS YET</text>
   </svg>
 );
+
+export const PokeArchitectDiagram = () => (
+  <svg viewBox="0 0 420 260" fill="none" xmlns="http://www.w3.org/2000/svg" className="project-diagram-svg" aria-label="PokéArchitect Deployment and API Architecture Diagram">
+    <rect width="420" height="260" rx="6" fill="#111113" stroke="rgba(255,255,255,0.12)" />
+    <text x="20" y="30" fill="#9a9a9f" fontSize="9" fontFamily="var(--font-mono)">VERCEL SPA + RENDER API // 38 OPENAPI ENDPOINTS</text>
+
+    <rect x="24" y="84" width="106" height="86" rx="4" fill="rgba(255,255,255,0.04)" stroke="#f2f2f2" strokeWidth="1.2" />
+    <text x="77" y="114" fill="#f2f2f2" fontSize="9.5" fontFamily="var(--font-mono)" fontWeight="700" textAnchor="middle">React + TS</text>
+    <text x="77" y="130" fill="#9a9a9f" fontSize="7.5" fontFamily="var(--font-mono)" textAnchor="middle">Vite SPA (Vercel)</text>
+    <text x="77" y="146" fill="#9a9a9f" fontSize="7.5" fontFamily="var(--font-mono)" textAnchor="middle">TanStack Query</text>
+
+    <line x1="130" y1="127" x2="158" y2="127" stroke="rgba(255,255,255,0.45)" strokeWidth="1.2" strokeDasharray="3 2" />
+    <polygon points="158,127 152,124 152,130" fill="rgba(255,255,255,0.65)" />
+
+    <rect x="158" y="70" width="122" height="114" rx="4" fill="rgba(255,255,255,0.05)" stroke="#f2f2f2" strokeWidth="1.2" />
+    <text x="219" y="100" fill="#f2f2f2" fontSize="9.5" fontFamily="var(--font-mono)" fontWeight="700" textAnchor="middle">FastAPI API</text>
+    <text x="219" y="116" fill="#9a9a9f" fontSize="7.5" fontFamily="var(--font-mono)" textAnchor="middle">Render Free Tier</text>
+    <text x="219" y="136" fill="#9a9a9f" fontSize="7.5" fontFamily="var(--font-mono)" textAnchor="middle">ETag HTTP Cache</text>
+    <text x="219" y="152" fill="#9a9a9f" fontSize="7.5" fontFamily="var(--font-mono)" textAnchor="middle">Google OAuth + RLS</text>
+    <text x="219" y="168" fill="#9a9a9f" fontSize="7.5" fontFamily="var(--font-mono)" textAnchor="middle">38 REST Endpoints</text>
+
+    <line x1="280" y1="127" x2="308" y2="127" stroke="rgba(255,255,255,0.45)" strokeWidth="1.2" strokeDasharray="3 2" />
+    <polygon points="308,127 302,124 302,130" fill="rgba(255,255,255,0.65)" />
+
+    <rect x="308" y="84" width="88" height="86" rx="4" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.28)" strokeWidth="1" />
+    <text x="352" y="114" fill="#f2f2f2" fontSize="9.5" fontFamily="var(--font-mono)" fontWeight="600" textAnchor="middle">PostgreSQL</text>
+    <text x="352" y="130" fill="#9a9a9f" fontSize="7.5" fontFamily="var(--font-mono)" textAnchor="middle">SQLAlchemy</text>
+    <text x="352" y="146" fill="#9a9a9f" fontSize="7.5" fontFamily="var(--font-mono)" textAnchor="middle">6 Migrations</text>
+
+    <text x="20" y="240" fill="#9a9a9f" fontSize="8" fontFamily="var(--font-mono)">SQLITE LOCAL DEV // KEEP-ALIVE PING EVERY 14 MIN</text>
+  </svg>
+);
+
+export const FootballAnalyticsDiagram = () => (
+  <svg viewBox="0 0 420 260" fill="none" xmlns="http://www.w3.org/2000/svg" className="project-diagram-svg" aria-label="Football Any-latics Prototype Dashboard Diagram">
+    <rect width="420" height="260" rx="6" fill="#111113" stroke="rgba(255,255,255,0.12)" />
+    <text x="20" y="30" fill="#9a9a9f" fontSize="9" fontFamily="var(--font-mono)">PROTOTYPE DASHBOARD // DATA FLOW</text>
+
+    <rect x="24" y="68" width="114" height="54" rx="3" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.28)" strokeWidth="1" />
+    <text x="81" y="92" fill="#f2f2f2" fontSize="8.5" fontFamily="var(--font-mono)" fontWeight="600" textAnchor="middle">API-Football</text>
+    <text x="81" y="106" fill="#9a9a9f" fontSize="7.5" fontFamily="var(--font-mono)" textAnchor="middle">Teams &amp; Fixtures</text>
+
+    <rect x="24" y="138" width="114" height="54" rx="3" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.28)" strokeWidth="1" />
+    <text x="81" y="162" fill="#f2f2f2" fontSize="8.5" fontFamily="var(--font-mono)" fontWeight="600" textAnchor="middle">FBRef Scraper</text>
+    <text x="81" y="176" fill="#9a9a9f" fontSize="7.5" fontFamily="var(--font-mono)" textAnchor="middle">Player Stats Only</text>
+
+    <line x1="138" y1="95" x2="174" y2="122" stroke="rgba(255,255,255,0.4)" strokeWidth="1.2" strokeDasharray="3 2" />
+    <line x1="138" y1="165" x2="174" y2="138" stroke="rgba(255,255,255,0.4)" strokeWidth="1.2" strokeDasharray="3 2" />
+
+    <rect x="174" y="92" width="100" height="76" rx="3" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.28)" strokeWidth="1" />
+    <text x="224" y="122" fill="#f2f2f2" fontSize="9" fontFamily="var(--font-mono)" fontWeight="600" textAnchor="middle">SQLite Cache</text>
+    <text x="224" y="138" fill="#9a9a9f" fontSize="7.5" fontFamily="var(--font-mono)" textAnchor="middle">+ Pydantic</text>
+    <text x="224" y="152" fill="#9a9a9f" fontSize="7.5" fontFamily="var(--font-mono)" textAnchor="middle">Validation</text>
+
+    <line x1="274" y1="130" x2="302" y2="130" stroke="rgba(255,255,255,0.4)" strokeWidth="1.2" strokeDasharray="3 2" />
+    <polygon points="302,130 296,127 296,133" fill="rgba(255,255,255,0.6)" />
+
+    <rect x="302" y="84" width="94" height="92" rx="3" fill="rgba(255,255,255,0.05)" stroke="#f2f2f2" strokeWidth="1.2" />
+    <text x="349" y="114" fill="#f2f2f2" fontSize="9" fontFamily="var(--font-mono)" fontWeight="700" textAnchor="middle">Streamlit</text>
+    <text x="349" y="130" fill="#9a9a9f" fontSize="7.5" fontFamily="var(--font-mono)" textAnchor="middle">Plotly Radar</text>
+    <text x="349" y="144" fill="#9a9a9f" fontSize="7.5" fontFamily="var(--font-mono)" textAnchor="middle">Goals vs xG</text>
+    <text x="349" y="158" fill="#9a9a9f" fontSize="7" fontFamily="var(--font-mono)" textAnchor="middle">(0.5 fallback)</text>
+
+    <text x="20" y="240" fill="#9a9a9f" fontSize="8" fontFamily="var(--font-mono)">NO TRAINED MODEL IN REPO // DUMMY FEATURES ONLY</text>
+  </svg>
+);
+
+export const BciPipelineDiagram = () => (
+  <svg viewBox="0 0 420 260" fill="none" xmlns="http://www.w3.org/2000/svg" className="project-diagram-svg" aria-label="NeuroRehab-BCI EEG Pipeline Diagram">
+    <rect width="420" height="260" rx="6" fill="#111113" stroke="rgba(255,255,255,0.12)" />
+    <text x="20" y="30" fill="#9a9a9f" fontSize="9" fontFamily="var(--font-mono)">BCI IV-2A PROTOTYPE // 4-CLASS MOTOR IMAGERY</text>
+
+    <rect x="22" y="92" width="84" height="74" rx="3" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.28)" strokeWidth="1" />
+    <text x="64" y="122" fill="#f2f2f2" fontSize="8.5" fontFamily="var(--font-mono)" fontWeight="600" textAnchor="middle">MOABB / LSL</text>
+    <text x="64" y="138" fill="#9a9a9f" fontSize="7.5" fontFamily="var(--font-mono)" textAnchor="middle">22ch x 1001</text>
+
+    <line x1="106" y1="129" x2="128" y2="129" stroke="rgba(255,255,255,0.4)" strokeWidth="1.2" strokeDasharray="3 2" />
+    <polygon points="128,129 122,126 122,132" fill="rgba(255,255,255,0.6)" />
+
+    <rect x="128" y="92" width="84" height="74" rx="3" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.28)" strokeWidth="1" />
+    <text x="170" y="122" fill="#f2f2f2" fontSize="8.5" fontFamily="var(--font-mono)" fontWeight="600" textAnchor="middle">8-30 Hz FIR</text>
+    <text x="170" y="138" fill="#9a9a9f" fontSize="7.5" fontFamily="var(--font-mono)" textAnchor="middle">+ ICA (20)</text>
+
+    <line x1="212" y1="129" x2="234" y2="129" stroke="rgba(255,255,255,0.4)" strokeWidth="1.2" strokeDasharray="3 2" />
+    <polygon points="234,129 228,126 228,132" fill="rgba(255,255,255,0.6)" />
+
+    <rect x="234" y="92" width="82" height="74" rx="3" fill="rgba(255,255,255,0.05)" stroke="#f2f2f2" strokeWidth="1.2" />
+    <text x="275" y="122" fill="#f2f2f2" fontSize="9" fontFamily="var(--font-mono)" fontWeight="700" textAnchor="middle">EEGNet</text>
+    <text x="275" y="138" fill="#9a9a9f" fontSize="7.5" fontFamily="var(--font-mono)" textAnchor="middle">PyTorch CNN</text>
+
+    <line x1="316" y1="129" x2="338" y2="129" stroke="rgba(255,255,255,0.4)" strokeWidth="1.2" strokeDasharray="3 2" />
+    <polygon points="338,129 332,126 332,132" fill="rgba(255,255,255,0.6)" />
+
+    <rect x="338" y="92" width="60" height="74" rx="3" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.28)" strokeWidth="1" />
+    <text x="368" y="122" fill="#f2f2f2" fontSize="8" fontFamily="var(--font-mono)" fontWeight="600" textAnchor="middle">FastAPI</text>
+    <text x="368" y="138" fill="#9a9a9f" fontSize="7" fontFamily="var(--font-mono)" textAnchor="middle">/predict</text>
+
+    <text x="20" y="240" fill="#9a9a9f" fontSize="8" fontFamily="var(--font-mono)">SUBJECT 1 ONLY // ~56% REPORTED</text>
+  </svg>
+);
